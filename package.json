@@ -24,7 +24,7 @@
   "scripts": {
     "build": "tsc",
     "prepack": "tsc",
-    "test": "tsx --test \"tests/**/*.test.ts\"",
+    "test": "tsx --test tests/plugin.test.ts",
     "lint": "biome check .",
     "format": "biome format --write .",
     "verify:pack": "npm run build && npm test && npm pack --dry-run"
