@@ -1,0 +1,76 @@
+{
+  "name": "@ritualdev-lab/vite-plugin-poly",
+  "version": "0.1.0",
+  "description": "Vite plugin powered by @ritualdev-lab/poly for build-time polyglot CycloneDX/SPDX SBOM emission, OSV CVE gates, and SPDX license compliance.",
+  "type": "module",
+  "sideEffects": false,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepack": "tsc",
+    "test": "tsx --test \"tests/**/*.test.ts\"",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "verify:pack": "npm run build && npm test && npm pack --dry-run"
+  },
+  "keywords": [
+    "vite",
+    "vite-plugin",
+    "poly",
+    "sbom",
+    "cyclonedx",
+    "spdx",
+    "osv",
+    "cve",
+    "license-audit",
+    "polyglot",
+    "supply-chain"
+  ],
+  "author": "RitualDev Lab <developer@ritualdev.in>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RitualDev-Lab/vite-plugin-poly.git"
+  },
+  "bugs": {
+    "url": "https://github.com/RitualDev-Lab/vite-plugin-poly/issues"
+  },
+  "homepage": "https://poly.ritualdev.in",
+  "dependencies": {
+    "@ritualdev-lab/poly": "^0.8.0"
+  },
+  "peerDependencies": {
+    "vite": ">=4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vite": "^6.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
